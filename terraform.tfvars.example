@@ -1,0 +1,5 @@
+aws_region       = "us-east-1"
+instance_type    = "t3.micro"
+key_name         = "my-ec2-keypair"     # reuse the same key pair from Assignment 1, or create a new one
+allowed_ssh_cidr = "203.0.113.10/32"    # replace with YOUR public IP (run: curl -4 ifconfig.me)
+project_name     = "cloudinit-nginx"

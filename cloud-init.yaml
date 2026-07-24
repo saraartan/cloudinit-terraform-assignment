@@ -1,0 +1,31 @@
+#cloud-config
+# This file tells a brand-new Ubuntu server what to do the very first time it boots.
+# No manual login or setup required - everything below runs automatically.
+
+package_update: true
+package_upgrade: true
+
+packages:
+  - nginx
+
+# Write a custom homepage so we can visually confirm cloud-init ran successfully
+write_files:
+  - path: /var/www/html/index.html
+    owner: www-data:www-data
+    permissions: '0644'
+    content: |
+      <!DOCTYPE html>
+      <html>
+        <head><title>Cloud-Init Deployed Server</title></head>
+        <body style="font-family: sans-serif; text-align: center; margin-top: 100px;">
+          <h1>NGINX installed automatically via cloud-init</h1>
+          <p>This page proves the instance configured itself on boot - no manual steps.</p>
+        </body>
+      </html>
+
+runcmd:
+  - systemctl enable nginx
+  - systemctl restart nginx
+  - echo "cloud-init finished configuring this instance" > /var/log/cloud-init-complete.log
+
+final_message: "Cloud-init has completed configuring the instance after $UPTIME seconds"
