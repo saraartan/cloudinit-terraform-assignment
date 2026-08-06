@@ -1,4 +1,4 @@
-# Assignment 2 – EC2 Deployment with Cloud-Init
+# EC2 Deployment with Cloud-Init
 
 Deploys an EC2 instance that installs and configures NGINX automatically on
 first boot, using a cloud-init YAML file passed in through Terraform's
