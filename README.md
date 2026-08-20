@@ -100,4 +100,4 @@ terraform destroy
   reusable child module (e.g. `modules/web-server`) — noted here to show
   awareness of that pattern, though not necessary for a single-instance
   assignment.
-# cloudinit-terraform-assignment
+
